@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q Flow Systems — Precision Engineered Sealing Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#060B18',
+              900: '#0A1020',
+              850: '#0D1528',
+              800: '#111D35',
+            },
+            teal: {
+              400: '#2DDDC0',
+              500: '#0FC9AE',
+              600: '#00B89A',
+            },
+            blue: {
+              400: '#38BFFF',
+              500: '#0EA5E9',
+            }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          backgroundImage: {
+            'grid-slate': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='%23162040' stroke-width='0.5'/%3E%3C/svg%3E\")",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: 'DM Sans', sans-serif; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #060B18; }
+    ::-webkit-scrollbar-thumb { background: #0FC9AE; border-radius: 4px; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #2DDDC0 60%, #38BFFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-subtle {
+      background: linear-gradient(135deg, #94a3b8 0%, #2DDDC0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glowing border */
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(45,221,192,0.4), rgba(56,191,255,0.2), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animated ring */
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes draw-line {
+      from { stroke-dashoffset: 1000; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes counter-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spin-slow { animation: spin-slow 20s linear infinite; }
+    .spin-reverse { animation: spin-reverse 15s linear infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+
+    .fade-up { animation: fade-up 0.7s ease forwards; opacity: 0; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* Noise overlay */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.03;
+    }
+
+    /* Navbar glass */
+    .navbar-glass {
+      background: rgba(6, 11, 24, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(45, 221, 192, 0.08);
+    }
+
+    /* Card hover */
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: linear-gradient(135deg, rgba(13,21,40,0.9) 0%, rgba(10,16,32,0.9) 100%);
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(45,221,192,0.2), 0 0 40px rgba(45,221,192,0.08);
+      border-color: rgba(45,221,192,0.25);
+    }
+
+    /* Industry card */
+    .industry-card {
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .industry-card:hover {
+      border-color: rgba(45,221,192,0.3);
+      background: rgba(45,221,192,0.05);
+      transform: translateY(-4px);
+    }
+    .industry-card:hover .ind-icon {
+      color: #2DDDC0;
+    }
+
+    /* CTA button primary */
+    .btn-primary {
+      background: linear-gradient(135deg, #0FC9AE, #38BFFF);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #38BFFF, #0FC9AE);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(15,201,174,0.35); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    /* CTA button secondary */
+    .btn-secondary {
+      border: 1px solid rgba(45,221,192,0.4);
+      color: #2DDDC0;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(45,221,192,0.08);
+      border-color: rgba(45,221,192,0.7);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(45,221,192,0.12);
+    }
+
+    /* Stat dividers */
+    .stat-divider {
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(45,221,192,0.3), transparent);
+    }
+
+    /* Section label */
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2DDDC0;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 2px;
+      background: linear-gradient(90deg, #2DDDC0, #38BFFF);
+      border-radius: 999px;
+      transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Form input */
+    .form-input {
+      background: rgba(13,21,40,0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(45,221,192,0.5);
+      box-shadow: 0 0 0 3px rgba(45,221,192,0.08);
+    }
+    .form-input::placeholder { color: rgba(148,163,184,0.5); }
+
+    /* SVG line animation */
+    .animated-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw-line 3s ease forwards;
+    }
+
+    /* Horizontal rule gradient */
+    .rule-gradient {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45,221,192,0.3), transparent);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-box {
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Navbar link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #2DDDC0;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Scroll indicator */
+    @keyframes scroll-bounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(6px); opacity: 0.5; }
+    }
+    .scroll-bounce { animation: scroll-bounce 2s ease-in-out infinite; }
+
+    /* Tilt effect container */
+    .tilt-container { perspective: 1000px; }
+    .tilt-element { transition: transform 0.1s ease; }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open { max-height: 400px; }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-white overflow-x-hidden font-body">
+
+<!-- ═══════════════════════════════════════════════════════ NAVBAR ══ -->
+<nav id="navbar" class="navbar-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative w-8 h-8">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <circle cx="16" cy="16" r="14" stroke="#2DDDC0" stroke-width="1.5" stroke-dasharray="4 2" class="spin-slow" style="transform-origin:center; animation-duration:12s"/>
+            <circle cx="16" cy="16" r="8" fill="none" stroke="#38BFFF" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="3" fill="#2DDDC0"/>
+            <path d="M16 8 L16 4 M16 28 L16 24 M8 16 L4 16 M28 16 L24 16" stroke="#2DDDC0" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-800 text-lg tracking-tight text-white">Q Flow</span>
+          <span class="font-display font-800 text-lg tracking-tight" style="color:#2DDDC0"> Systems</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#products" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200 font-medium">Products</a>
+        <a href="#industries" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200 font-medium">Industries</a>
+        <a href="#quality" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200 font-medium">Quality</a>
+        <a href="#contact" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200 font-medium">Contact</a>
+      </div>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="hidden lg:inline-flex btn-primary items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold font-display text-slate-950">
+          <span>Request Quote</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <button id="mobile-toggle" class="lg:hidden p-2 text-slate-400 hover:text-white transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-white/5">
+      <div class="py-4 flex flex-col gap-1">
+        <a href="#products" class="mobile-nav-link px-2 py-3 text-slate-400 hover:text-white transition-colors text-sm font-medium">Products</a>
+        <a href="#industries" class="mobile-nav-link px-2 py-3 text-slate-400 hover:text-white transition-colors text-sm font-medium">Industries</a>
+        <a href="#quality" class="mobile-nav-link px-2 py-3 text-slate-400 hover:text-white transition-colors text-sm font-medium">Quality</a>
+        <a href="#contact" class="mobile-nav-link px-2 py-3 text-slate-400 hover:text-white transition-colors text-sm font-medium">Contact</a>
+        <a href="#contact" class="mt-2 btn-primary inline-flex justify-center items-center px-5 py-2.5 rounded-full text-sm font-semibold font-display text-slate-950">
+          <span>Request Quote</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════ HERO ══ -->
+<section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden noise">
+
+  <!-- Background grid -->
+  <div class="absolute inset-0 bg-grid-slate opacity-100"></div>
+
+  <!-- Radial glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
+       style="background: radial-gradient(ellipse at center, rgba(45,221,192,0.06) 0%, rgba(56,191,255,0.03) 40%, transparent 70%);">
+  </div>
+  <div class="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+       style="background: radial-gradient(ellipse at top right, rgba(56,191,255,0.05) 0%, transparent 60%);">
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-16 lg:py-24">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Content -->
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal-500/20 bg-teal-500/5 mb-8 fade-up">
+          <div class="w-1.5 h-1.5 rounded-full bg-teal-400 pulse-glow"></div>
+          <span class="section-label text-teal-400" style="font-size:10px">ISO 9001 · API 682 Certified Manufacturing</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6 fade-up delay-100">
+          Precision<br/>
+          <span class="gradient-text">Engineered</span><br/>
+          Sealing Solutions
+        </h1>
+
+        <p class="text-slate-400 text-lg lg:text-xl leading-relaxed max-w-lg mb-10 fade-up delay-200" style="font-weight:300">
+          Designed for extreme pressure, temperature, and chemical environments. Q Flow Systems delivers zero-compromise mechanical seals trusted by the world's most demanding industries.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-14 fade-up delay-300">
+          <a href="#products" class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold font-display text-slate-950 text-sm">
+            <span>Explore Products</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#contact" class="btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold font-display text-sm">
+            <span>Request Quote</span>
+          </a>
+        </div>
+
+        <!-- Mini trust row -->
+        <div class="flex flex-wrap items-center gap-6 fade-up delay-400">
+          <div class="flex items-center gap-2">
+            <div class="w-5 h-5 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-teal-400"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">API 682 Compliant</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-5 h-5 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-teal-400"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">100% Pressure Tested</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-5 h-5 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-teal-400"></i>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">24/7 Technical Support</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Seal Graphic -->
+      <div class="flex items-center justify-center float-anim tilt-container fade-up delay-300">
+        <div class="tilt-element relative w-full max-w-[460px] aspect-square">
+
+          <!-- Outer decorative rings -->
+          <svg class="absolute inset-0 w-full h-full spin-slow" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="230" cy="230" r="220" stroke="rgba(45,221,192,0.08)" stroke-width="1" stroke-dasharray="8 6"/>
+          </svg>
+          <svg class="absolute inset-0 w-full h-full spin-reverse" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation-duration:25s">
+            <circle cx="230" cy="230" r="195" stroke="rgba(56,191,255,0.06)" stroke-width="1" stroke-dasharray="3 10"/>
+          </svg>
+
+          <!-- Main SVG mechanical seal illustration -->
+          <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full pulse-glow">
+            <!-- Outer casing ring -->
+            <circle cx="230" cy="230" r="170" fill="rgba(13,21,40,0.95)" stroke="rgba(45,221,192,0.2)" stroke-width="1.5"/>
+            <!-- Casing detail arcs -->
+            <path d="M230 62 A168 168 0 0 1 395 296" stroke="rgba(45,221,192,0.15)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M66 296 A168 168 0 0 1 230 62" stroke="rgba(56,191,255,0.1)" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Mid ring body -->
+            <circle cx="230" cy="230" r="140" fill="rgba(9,15,28,0.9)" stroke="rgba(45,221,192,0.15)" stroke-width="1"/>
+            <!-- Mid ring hatching detail -->
+            <circle cx="230" cy="230" r="140" fill="none" stroke="rgba(45,221,192,0.05)" stroke-width="18" stroke-dasharray="2 8"/>
+
+            <!-- Rotating ring element -->
+            <circle cx="230" cy="230" r="110" fill="rgba(13,21,40,0.8)" stroke="rgba(56,191,255,0.2)" stroke-width="1.5"/>
+            <!-- Rotating face segments -->
+            <path d="M230 120 A110 110 0 0 1 340 230" stroke="rgba(56,191,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M340 230 A110 110 0 0 1 230 340" stroke="rgba(45,221,192,0.25)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M230 340 A110 110 0 0 1 120 230" stroke="rgba(56,191,255,0.15)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M120 230 A110 110 0 0 1 230 120" stroke="rgba(45,221,192,0.3)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Bolt holes on casing -->
+            <circle cx="230" cy="70" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <circle cx="367" cy="155" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <circle cx="367" cy="305" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <circle cx="230" cy="390" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <circle cx="93" cy="305" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <circle cx="93" cy="155" r="7" fill="rgba(13,21,40,0.9)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <!-- Bolt hole crosses -->
+            <line x1="227" y1="70" x2="233" y2="70" stroke="rgba(45,221,192,0.5)" stroke-width="1"/>
+            <line x1="230" y1="67" x2="230" y2="73" stroke="rgba(45,221,192,0.5)" stroke-width="1"/>
+
+            <!-- Inner shaft seal area -->
+            <circle cx="230" cy="230" r="78" fill="rgba(8,12,22,0.95)" stroke="rgba(45,221,192,0.3)" stroke-width="1.5"/>
+            <!-- Spring coil representation -->
+            <path d="M230 158 Q245 168 230 178 Q215 188 230 198 Q245 208 230 218 Q215 228 230 238 Q245 248 230 258 Q215 268 230 278 Q245 288 230 298 Q215 308 230 302" stroke="rgba(45,221,192,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Shaft -->
+            <rect x="222" y="90" width="16" height="280" rx="8" fill="rgba(56,191,255,0.06)" stroke="rgba(56,191,255,0.2)" stroke-width="1"/>
+
+            <!-- Center core -->
+            <circle cx="230" cy="230" r="22" fill="rgba(13,21,40,0.95)" stroke="rgba(56,191,255,0.35)" stroke-width="2"/>
+            <circle cx="230" cy="230" r="12" fill="rgba(45,221,192,0.1)" stroke="rgba(45,221,192,0.5)" stroke-width="1.5"/>
+            <circle cx="230" cy="230" r="5" fill="#2DDDC0" opacity="0.8"/>
+
+            <!-- Measurement tick marks -->
+            <line x1="230" y1="400" x2="230" y2="408" stroke="rgba(45,221,192,0.4)" stroke-width="1"/>
+            <line x1="400" y1="230" x2="408" y2="230" stroke="rgba(45,221,192,0.4)" stroke-width="1"/>
+            <line x1="60" y1="230" x2="52" y2="230" stroke="rgba(45,221,192,0.4)" stroke-width="1"/>
+
+            <!-- Crosshair lines -->
+            <line x1="230" y1="200" x2="230" y2="180" stroke="rgba(56,191,255,0.2)" stroke-width="0.5" stroke-dasharray="2 3"/>
+            <line x1="200" y1="230" x2="180" y2="230" stroke="rgba(56,191,255,0.2)" stroke-width="0.5" stroke-dasharray="2 3"/>
+            <line x1="260" y1="230" x2="280" y2="230" stroke="rgba(56,191,255,0.2)" stroke-width="0.5" stroke-dasharray="2 3"/>
+
+            <!-- Dimension label-like details -->
+            <text x="320" y="130" fill="rgba(45,221,192,0.4)" font-size="8" font-family="monospace">∅170mm</text>
+            <text x="310" y="345" fill="rgba(56,191,255,0.4)" font-size="8" font-family="monospace">P≤60 bar</text>
+            <text x="90" y="220" fill="rgba(45,221,192,0.4)" font-size="8" font-family="monospace">T-46 steel</text>
+
+            <!-- Corner bracket decorations -->
+            <path d="M30 30 L30 50 M30 30 L50 30" stroke="rgba(45,221,192,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M430 30 L430 50 M430 30 L410 30" stroke="rgba(45,221,192,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M30 430 L30 410 M30 430 L50 430" stroke="rgba(45,221,192,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M430 430 L430 410 M430 430 L410 430" stroke="rgba(45,221,192,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- Glow effects -->
+            <circle cx="230" cy="230" r="22" fill="rgba(45,221,192,0.05)" filter="url(#glow)"/>
+            <defs>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+          </svg>
+
+          <!-- Floating spec labels -->
+          <div class="absolute top-4 left-0 bg-slate-900/90 border border-teal-500/20 rounded-lg px-3 py-2 text-xs font-mono">
+            <div class="text-teal-400 font-semibold">±0.01mm</div>
+            <div class="text-slate-500">Tolerance</div>
+          </div>
+          <div class="absolute bottom-8 right-0 bg-slate-900/90 border border-blue-500/20 rounded-lg px-3 py-2 text-xs font-mono">
+            <div class="text-blue-400 font-semibold">400°C Max</div>
+            <div class="text-slate-500">Operating Temp</div>
+          </div>
+          <div class="absolute top-1/2 -left-4 -translate-y-1/2 bg-slate-900/90 border border-teal-500/20 rounded-lg px-3 py-2 text-xs font-mono hidden lg:block">
+            <div class="text-teal-400 font-semibold">60 Bar</div>
+            <div class="text-slate-500">Max Pressure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <span class="text-xs text-slate-500 tracking-widest uppercase" style="font-size:9px">Scroll</span>
+      <div class="scroll-bounce">
+        <i data-lucide="chevron-down" class="w-4 h-4 text-teal-400"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ METRICS ══ -->
+<section class="relative py-10 overflow-hidden">
+  <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45,221,192,0.04) 0%, rgba(56,191,255,0.02) 100%);"></div>
+  <div class="absolute inset-x-0 top-0 rule-gradient"></div>
+  <div class="absolute inset-x-0 bottom-0 rule-gradient"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-0">
+
+      <div class="flex flex-col items-center py-8 px-6 border-r border-white/5 last:border-r-0">
+        <div class="font-display text-3xl lg:text-4xl font-extrabold gradient-text mb-1">±0.01mm</div>
+        <div class="text-slate-500 text-xs text-center tracking-wide">Precision Tolerance</div>
+      </div>
+
+      <div class="flex flex-col items-center py-8 px-6 border-r border-white/5 last:border-r-0">
+        <div class="font-display text-3xl lg:text-4xl font-extrabold gradient-text mb-1">60 Bar</div>
+        <div class="text-slate-500 text-xs text-center tracking-wide">Maximum Pressure Rating</div>
+      </div>
+
+      <div class="flex flex-col items-center py-8 px-6 border-r border-white/5 last:border-r-0 border-t border-t-white/5 lg:border-t-0">
+        <div class="font-display text-3xl lg:text-4xl font-extrabold gradient-text mb-1">100%</div>
+        <div class="text-slate-500 text-xs text-center tracking-wide">Pressure Tested Units</div>
+      </div>
+
+      <div class="flex flex-col items-center py-8 px-6 last:border-r-0 border-t border-t-white/5 lg:border-t-0">
+        <div class="font-display text-3xl lg:text-4xl font-extrabold gradient-text mb-1">24/7</div>
+        <div class="text-slate-500 text-xs text-center tracking-wide">Operational Longevity</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ PRODUCTS ══ -->
+<section id="products" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32" style="background: linear-gradient(to bottom, rgba(45,221,192,0.3), transparent)"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <p class="section-label mb-4">Product Lines</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">
+        Engineering at the<br/><span class="gradient-text">Molecular Level</span>
+      </h2>
+      <p class="text-slate-400 max-w-xl mx-auto leading-relaxed" style="font-weight:300">
+        Every seal is engineered with exacting tolerances, premium materials, and tested to exceed industry standards before leaving our facility.
+      </p>
+    </div>
+
+    <!-- Product grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1: Cartridge Seals -->
+      <div class="product-card rounded-2xl p-7 group glow-border">
+        <div class="relative z-10">
+          <!-- Icon -->
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(45,221,192,0.08); border: 1px solid rgba(45,221,192,0.15);">
+            <svg class="w-6 h-6 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="3" x2="12" y2="7"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+              <line x1="3" y1="12" x2="7" y2="12"/>
+              <line x1="17" y1="12" x2="21" y2="12"/>
+            </svg>
+          </div>
+
+          <div class="section-label mb-2 text-teal-500/60">Series QC — Cartridge</div>
+          <h3 class="font-display text-xl font-bold mb-3 text-white group-hover:text-teal-300 transition-colors">Cartridge Mechanical Seals</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" style="font-weight:300">
+            Pre-assembled, single-unit cartridge seals eliminating installation complexity. Designed for pumps requiring rapid replacement, zero-leak performance, and ease of maintenance without pump disassembly.
+          </p>
+
+          <!-- Specs -->
+          <div class="space-y-3 mb-7">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">Pressure Range</span>
+                <span class="text-teal-400 font-mono">up to 40 Bar</span>
+              </div>
+              <div class="h-px bg-slate-800 rounded-full overflow-hidden">
+                <div class="progress-bar h-full" style="width: 0%" data-width="68%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">Temperature Range</span>
+                <span class="text-blue-400 font-mono">-20°C to 200°C</span>
+              </div>
+              <div class="h-px bg-slate-800 rounded-full overflow-hidden">
+                <div class="progress-bar h-full" style="width: 0%; background: linear-gradient(90deg,#38BFFF,#818CF8)" data-width="72%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2.5 py-1 rounded-full border border-teal-500/20 text-teal-500/70 bg-teal-500/5">SiC Faces</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-blue-500/20 text-blue-400/70 bg-blue-500/5">316 SS Housing</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/10 text-slate-500">API 682 Plan 11</span>
+          </div>
+
+          <a href="#contact" class="flex items-center gap-2 text-sm text-teal-400 font-semibold group/link">
+            <span>Request Specifications</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Component & Bellows -->
+      <div class="product-card rounded-2xl p-7 group glow-border" style="border-color: rgba(56,191,255,0.08)">
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(56,191,255,0.08); border: 1px solid rgba(56,191,255,0.15);">
+            <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2 C6 2 2 7 2 12 C2 17 6 22 12 22"/>
+              <path d="M12 22 C18 22 22 17 22 12"/>
+              <path d="M12 6 C9 6 7 9 7 12 C7 15 9 18 12 18"/>
+              <path d="M17 12 C17 9 15 6 12 6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+
+          <div class="section-label mb-2 text-blue-500/60">Series QB — Bellows</div>
+          <h3 class="font-display text-xl font-bold mb-3 text-white group-hover:text-blue-300 transition-colors">Component & Bellows Seals</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" style="font-weight:300">
+            Metal bellows and elastomeric component seals engineered for corrosive, cryogenic, and high-viscosity fluids. Ideal where spring-driven designs fail under chemical degradation.
+          </p>
+
+          <div class="space-y-3 mb-7">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">Chemical Resistance</span>
+                <span class="text-blue-400 font-mono">Class A+</span>
+              </div>
+              <div class="h-px bg-slate-800 rounded-full overflow-hidden">
+                <div class="progress-bar h-full" style="width: 0%; background: linear-gradient(90deg,#38BFFF,#818CF8)" data-width="90%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">Temperature Range</span>
+                <span class="text-teal-400 font-mono">-200°C to 400°C</span>
+              </div>
+              <div class="h-px bg-slate-800 rounded-full overflow-hidden">
+                <div class="progress-bar h-full" style="width: 0%" data-width="95%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2.5 py-1 rounded-full border border-blue-500/20 text-blue-400/70 bg-blue-500/5">Hastelloy C</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-teal-500/20 text-teal-500/70 bg-teal-500/5">PTFE Bellows</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/10 text-slate-500">Cryogenic Grade</span>
+          </div>
+
+          <a href="#contact" class="flex items-center gap-2 text-sm text-blue-400 font-semibold group/link">
+            <span>Request Specifications</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Custom Engineered -->
+      <div class="product-card rounded-2xl p-7 group md:col-span-2 lg:col-span-1" style="border-color: rgba(45,221,192,0.12); background: linear-gradient(135deg, rgba(45,221,192,0.04) 0%, rgba(13,21,40,0.95) 50%)">
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg,rgba(45,221,192,0.15),rgba(56,191,255,0.1)); border: 1px solid rgba(45,221,192,0.25);">
+            <svg class="w-6 h-6 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 mb-2">
+            <div class="w-1.5 h-1.5 rounded-full bg-teal-400 pulse-glow"></div>
+            <span class="text-teal-400 font-semibold" style="font-size:10px; letter-spacing:0.1em">BESPOKE</span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold mb-3 text-white group-hover:text-teal-300 transition-colors">Custom Engineered Sealing Systems</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" style="font-weight:300">
+            Our engineering team designs sealing solutions from first principles. From exotic alloy face combinations to multi-barrier configurations, we solve the problems others can't. No standard seal fits your application? We build it.
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 mb-7">
+            <div class="bg-slate-900/60 rounded-xl p-3 border border-white/5">
+              <div class="font-display text-lg font-bold text-teal-400 mb-0.5">60 Bar</div>
+              <div class="text-slate-500 text-xs">Max Pressure</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-3 border border-white/5">
+              <div class="font-display text-lg font-bold text-blue-400 mb-0.5">400°C</div>
+              <div class="text-slate-500 text-xs">Max Temperature</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-3 border border-white/5">
+              <div class="font-display text-lg font-bold text-teal-400 mb-0.5">14 days</div>
+              <div class="text-slate-500 text-xs">Avg. Lead Time</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-3 border border-white/5">
+              <div class="font-display text-lg font-bold text-blue-400 mb-0.5">2 yr</div>
+              <div class="text-slate-500 text-xs">Warranty Period</div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold font-display text-slate-950">
+            <span>Discuss Your Requirements</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ INDUSTRIES ══ -->
+<section id="industries" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-grid-slate opacity-60"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 80% 50%, rgba(56,191,255,0.04) 0%, transparent 60%)"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+
+      <!-- Left label column -->
+      <div class="lg:col-span-2">
+        <p class="section-label mb-4">Industries Served</p>
+        <h2 class="font-display text-4xl lg:text-5xl font-extrabold tracking-tight mb-6">
+          Trusted Across<br/><span class="gradient-text">Critical Sectors</span>
+        </h2>
+        <p class="text-slate-400 leading-relaxed mb-8" style="font-weight:300; font-size:0.95rem">
+          Q Flow Systems seals operate in the world's most demanding environments — from subsea oil & gas platforms to sterile pharmaceutical production lines.
+        </p>
+        <a href="#contact" class="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold font-display">
+          <span>Find Your Industry</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Right: industry grid -->
+      <div class="lg:col-span-3 grid grid-cols-2 gap-4">
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <path d="M3 21V7l9-4 9 4v14"/>
+              <path d="M9 21V12h6v9"/>
+              <rect x="10" y="7" width="4" height="4"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Oil & Gas</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">Upstream, midstream & refinery applications. ATEX compliant.</p>
+        </div>
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Chemical Processing</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">Acid-resistant faces for aggressive chemical media handling.</p>
+        </div>
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+              <path d="M12 6v6l4 2"/>
+              <path d="M2 12h3M19 12h3M12 2v3M12 19v3"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Water Treatment</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">Municipal & industrial water/wastewater infrastructure sealing.</p>
+        </div>
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7z"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Pharmaceuticals</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">FDA-compliant, sterile-grade sealing for bioprocessing.</p>
+        </div>
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Power Generation</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">Boiler feed pumps, turbines, and high-temp coolant systems.</p>
+        </div>
+
+        <div class="industry-card rounded-2xl p-5 cursor-pointer">
+          <div class="ind-icon w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-slate-400 transition-colors duration-300" style="background: rgba(255,255,255,0.03)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+              <path d="M12 3a9 9 0 00-9 9v7a1 1 0 001 1h2a1 1 0 001-1v-4a1 1 0 00-1-1H4v-2a8 8 0 1116 0v2h-2a1 1 0 00-1 1v4a1 1 0 001 1h2a1 1 0 001-1v-7a9 9 0 00-9-9z"/>
+            </svg>
+          </div>
+          <h4 class="font-display font-bold text-sm text-white mb-1.5">Marine & Offshore</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">Seawater-resistant seals for vessels and subsea equipment.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ QUALITY ══ -->
+<section id="quality" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent, rgba(45,221,192,0.02), transparent)"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Visual -->
+      <div class="relative">
+        <div class="relative rounded-2xl overflow-hidden border border-white/5 bg-slate-900/50 p-8">
+
+          <!-- Animated circuit/test diagram -->
+          <svg viewBox="0 0 480 380" fill="none" class="w-full" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background grid faint -->
+            <defs>
+              <pattern id="testgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(45,221,192,0.06)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="480" height="380" fill="url(#testgrid)"/>
+
+            <!-- Main test rig outline -->
+            <rect x="80" y="60" width="320" height="260" rx="12" fill="rgba(13,21,40,0.8)" stroke="rgba(45,221,192,0.15)" stroke-width="1.5"/>
+
+            <!-- Seal cross-section center -->
+            <circle cx="240" cy="190" r="90" fill="rgba(8,12,22,0.9)" stroke="rgba(45,221,192,0.2)" stroke-width="1.5"/>
+            <circle cx="240" cy="190" r="65" fill="rgba(11,16,30,0.9)" stroke="rgba(56,191,255,0.15)" stroke-width="1"/>
+            <circle cx="240" cy="190" r="42" fill="rgba(8,12,22,0.8)" stroke="rgba(45,221,192,0.25)" stroke-width="1.5"/>
+            <circle cx="240" cy="190" r="22" fill="rgba(45,221,192,0.05)" stroke="rgba(45,221,192,0.4)" stroke-width="1.5"/>
+            <circle cx="240" cy="190" r="8" fill="#2DDDC0" opacity="0.3"/>
+            <circle cx="240" cy="190" r="4" fill="#2DDDC0" opacity="0.8"/>
+
+            <!-- Pressure input lines -->
+            <line x1="80" y1="140" x2="150" y2="140" stroke="rgba(56,191,255,0.4)" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M150 140 L165 130 L165 150 Z" fill="rgba(56,191,255,0.5)"/>
+            <text x="60" y="136" fill="rgba(56,191,255,0.6)" font-size="8" font-family="monospace" text-anchor="middle">60</text>
+            <text x="60" y="145" fill="rgba(56,191,255,0.4)" font-size="7" font-family="monospace" text-anchor="middle">Bar</text>
+
+            <!-- Temp sensor lines -->
+            <line x1="400" y1="190" x2="330" y2="190" stroke="rgba(248,113,113,0.4)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="400" cy="190" r="6" fill="rgba(248,113,113,0.15)" stroke="rgba(248,113,113,0.5)" stroke-width="1.5"/>
+            <text x="415" y="186" fill="rgba(248,113,113,0.6)" font-size="8" font-family="monospace">400°C</text>
+            <text x="415" y="196" fill="rgba(248,113,113,0.4)" font-size="7" font-family="monospace">Probe</text>
+
+            <!-- Leakage detection at bottom -->
+            <line x1="240" y1="320" x2="240" y2="280" stroke="rgba(45,221,192,0.4)" stroke-width="2"/>
+            <rect x="215" y="320" width="50" height="18" rx="4" fill="rgba(45,221,192,0.08)" stroke="rgba(45,221,192,0.3)" stroke-width="1"/>
+            <text x="240" y="332" fill="rgba(45,221,192,0.7)" font-size="7" font-family="monospace" text-anchor="middle">LEAK DETECT</text>
+
+            <!-- Status indicators top -->
+            <rect x="100" y="75" width="65" height="22" rx="5" fill="rgba(45,221,192,0.1)" stroke="rgba(45,221,192,0.3)" stroke-width="1"/>
+            <circle cx="112" cy="86" r="3" fill="#2DDDC0" class="pulse-glow"/>
+            <text x="120" y="90" fill="rgba(45,221,192,0.8)" font-size="7.5" font-family="monospace">PASS</text>
+
+            <rect x="178" y="75" width="80" height="22" rx="5" fill="rgba(56,191,255,0.08)" stroke="rgba(56,191,255,0.2)" stroke-width="1"/>
+            <text x="188" y="90" fill="rgba(56,191,255,0.7)" font-size="7.5" font-family="monospace">ISO 9001:2015</text>
+
+            <rect x="272" y="75" width="60" height="22" rx="5" fill="rgba(45,221,192,0.08)" stroke="rgba(45,221,192,0.2)" stroke-width="1"/>
+            <text x="282" y="90" fill="rgba(45,221,192,0.6)" font-size="7.5" font-family="monospace">API 682</text>
+
+            <!-- Measurement arrows -->
+            <path d="M175 190 L205 190" stroke="rgba(255,255,255,0.15)" stroke-width="1" marker-end="url(#arr)"/>
+            <path d="M275 190 L305 190" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+            <!-- Animated scan line -->
+            <line x1="150" y1="100" x2="330" y2="280" stroke="rgba(45,221,192,0.08)" stroke-width="40" stroke-linecap="round">
+              <animateTransform attributeName="transform" type="translate" values="0,0; 0,0; -30,-30; 30,30; 0,0" dur="4s" repeatCount="indefinite"/>
+            </line>
+
+            <!-- Corner brackets -->
+            <path d="M90 70 L90 82 M90 70 L102 70" stroke="rgba(45,221,192,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M390 70 L390 82 M390 70 L378 70" stroke="rgba(45,221,192,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M90 310 L90 298 M90 310 L102 310" stroke="rgba(45,221,192,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M390 310 L390 298 M390 310 L378 310" stroke="rgba(45,221,192,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Overlay badge -->
+          <div class="absolute top-4 right-4 bg-teal-500/10 border border-teal-500/30 rounded-lg px-3 py-2">
+            <div class="text-teal-400 font-mono font-bold text-sm">CERTIFIED</div>
+            <div class="text-slate-500 text-xs">ISO 9001:2015</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div>
+        <p class="section-label mb-4">Quality Assurance</p>
+        <h2 class="font-display text-4xl lg:text-5xl font-extrabold tracking-tight mb-6">
+          Zero Compromise.<br/><span class="gradient-text">Every Unit.</span>
+        </h2>
+        <p class="text-slate-400 leading-relaxed mb-10" style="font-weight:300; font-size:0.95rem">
+          Our multi-stage quality protocol ensures every seal leaving our facility operates at peak precision. We don't batch-test — every unit is individually pressure-cycled, dimensionally verified, and traceability-documented.
+        </p>
+
+        <div class="space-y-6">
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-teal-500/08 border border-teal-500/15">
+              <i data-lucide="shield-check" class="w-5 h-5 text-teal-400"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-semibold text-sm mb-1 text-white">ISO 9001:2015 & API 682 Compliance</h4>
+              <p class="text-slate-500 text-sm leading-relaxed" style="font-weight:300">Full adherence to international standards with documented material certifications and dimensional traceability.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-blue-500/08 border border-blue-500/15">
+              <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-semibold text-sm mb-1 text-white">100% Pressure & Leakage Testing</h4>
+              <p class="text-slate-500 text-sm leading-relaxed" style="font-weight:300">Each unit undergoes hydrostatic pressure testing up to 1.5× rated pressure. Zero leakage is the only acceptable result.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-teal-500/08 border border-teal-500/15">
+              <i data-lucide="thermometer" class="w-5 h-5 text-teal-400"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-semibold text-sm mb-1 text-white">Extreme Condition Simulation</h4>
+              <p class="text-slate-500 text-sm leading-relaxed" style="font-weight:300">Thermal cycling, vibration fatigue, and chemical immersion tests replicate decades of field stress in our laboratory.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-blue-500/08 border border-blue-500/15">
+              <i data-lucide="file-check" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-semibold text-sm mb-1 text-white">Full Material Traceability</h4>
+              <p class="text-slate-500 text-sm leading-relaxed" style="font-weight:300">Mill certificates, heat treatment records, and CMM reports accompany every critical delivery.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ CONTACT ══ -->
+<section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-grid-slate opacity-60"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 60%, rgba(45,221,192,0.05) 0%, transparent 50%)"></div>
+  <div class="absolute inset-x-0 top-0 rule-gradient"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-8">
+
+    <div class="text-center mb-14">
+      <p class="section-label mb-4">Get in Touch</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">
+        Request a <span class="gradient-text">Quote</span>
+      </h2>
+      <p class="text-slate-400 max-w-lg mx-auto leading-relaxed" style="font-weight:300">
+        Tell us about your application. Our engineering team reviews every request and responds within one business day.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10">
+
+      <!-- Form -->
+      <div class="lg:col-span-3">
+        <div class="bg-slate-900/60 border border-white/6 rounded-2xl p-8 backdrop-blur-sm">
+          <form id="quoteForm" class="space-y-5">
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">First Name</label>
+                <input type="text" name="first_name" placeholder="Alex" class="form-input w-full px-4 py-3 rounded-xl text-sm" required/>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Last Name</label>
+                <input type="text" name="last_name" placeholder="Mercer" class="form-input w-full px-4 py-3 rounded-xl text-sm" required/>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Company</label>
+              <input type="text" name="company" placeholder="Petrotech Industries Ltd." class="form-input w-full px-4 py-3 rounded-xl text-sm"/>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Email Address</label>
+              <input type="email" name="email" placeholder="alex@company.com" class="form-input w-full px-4 py-3 rounded-xl text-sm" required/>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Industry</label>
+                <select name="industry" class="form-input w-full px-4 py-3 rounded-xl text-sm appearance-none" style="color: rgba(148,163,184,0.8)">
+                  <option value="" disabled selected>Select industry</option>
+                  <option>Oil &amp; Gas</option>
+                  <option>Chemical Processing</option>
+                  <option>Water Treatment</option>
+                  <option>Pharmaceuticals</option>
+                  <option>Power Generation</option>
+                  <option>Marine &amp; Offshore</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Seal Type Required</label>
+                <select name="seal_type" class="form-input w-full px-4 py-3 rounded-xl text-sm appearance-none" style="color: rgba(148,163,184,0.8)">
+                  <option value="" disabled selected>Select type</option>
+                  <option>Cartridge Mechanical Seal</option>
+                  <option>Component Seal</option>
+                  <option>Bellows Seal</option>
+                  <option>Custom Engineered System</option>
+                  <option>Unsure — Need Consultation</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Pressure (Bar)</label>
+                <input type="text" name="pressure_bar" placeholder="e.g. 25 Bar" class="form-input w-full px-4 py-3 rounded-xl text-sm"/>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Temperature (°C)</label>
+                <input type="text" name="temperature_c" placeholder="e.g. 150°C" class="form-input w-full px-4 py-3 rounded-xl text-sm"/>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-2 tracking-wide">Application Details</label>
+              <textarea rows="4" name="application_details" placeholder="Describe your pump type, fluid media, operating conditions, or any special requirements..." class="form-input w-full px-4 py-3 rounded-xl text-sm resize-none leading-relaxed"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn"
+              class="btn-primary w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-sm font-semibold font-display text-slate-950">
+              <span>Submit Quote Request</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Info panel -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <div class="bg-slate-900/40 border border-white/6 rounded-2xl p-6">
+          <h4 class="font-display font-bold text-sm mb-4 text-white">What Happens Next?</h4>
+          <div class="space-y-4">
+            <div class="flex gap-3 items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-teal-500/10 border border-teal-500/25 flex items-center justify-center mt-0.5">
+                <span class="text-teal-400 font-mono font-bold" style="font-size:10px">1</span>
+              </div>
+              <div>
+                <p class="text-sm text-white font-medium mb-0.5">Application Review</p>
+                <p class="text-slate-500 text-xs leading-relaxed">Our engineers analyse your operating parameters within 24 hours.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-teal-500/10 border border-teal-500/25 flex items-center justify-center mt-0.5">
+                <span class="text-teal-400 font-mono font-bold" style="font-size:10px">2</span>
+              </div>
+              <div>
+                <p class="text-sm text-white font-medium mb-0.5">Tailored Proposal</p>
+                <p class="text-slate-500 text-xs leading-relaxed">Receive a detailed technical proposal with recommended configurations and pricing.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-teal-500/10 border border-teal-500/25 flex items-center justify-center mt-0.5">
+                <span class="text-teal-400 font-mono font-bold" style="font-size:10px">3</span>
+              </div>
+              <div>
+                <p class="text-sm text-white font-medium mb-0.5">Engineering Consultation</p>
+                <p class="text-slate-500 text-xs leading-relaxed">Optional 30-minute call with a senior engineer to refine specifications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/40 border border-white/6 rounded-2xl p-6 space-y-4">
+          <h4 class="font-display font-bold text-sm mb-1 text-white">Direct Contact</h4>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <i data-lucide="mail" class="w-4 h-4 text-teal-400 flex-shrink-0"></i>
+            <span>engineering@qflowsystems.com</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <i data-lucide="phone" class="w-4 h-4 text-teal-400 flex-shrink-0"></i>
+            <span>+1 (800) QFS-SEAL</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <i data-lucide="map-pin" class="w-4 h-4 text-teal-400 flex-shrink-0"></i>
+            <span>Houston, TX · Dubai · Singapore</span>
+          </div>
+        </div>
+
+        <div class="bg-teal-500/5 border border-teal-500/15 rounded-2xl p-6">
+          <div class="flex items-start gap-3">
+            <i data-lucide="clock" class="w-5 h-5 text-teal-400 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="text-sm font-semibold text-white mb-1">Response Time</p>
+              <p class="text-slate-400 text-xs leading-relaxed">All quote requests receive a technical response within <span class="text-teal-400 font-medium">1 business day</span>. Emergency requests can be escalated via phone.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ FOOTER ══ -->
+<footer class="relative border-t border-white/5 py-12 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <div class="col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7">
+            <circle cx="16" cy="16" r="14" stroke="#2DDDC0" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <circle cx="16" cy="16" r="8" fill="none" stroke="#38BFFF" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="3" fill="#2DDDC0"/>
+          </svg>
+          <span class="font-display font-bold text-white">Q Flow <span style="color:#2DDDC0">Systems</span></span>
+        </div>
+        <p class="text-slate-500 text-sm leading-relaxed mb-5" style="font-weight:300">Precision-engineered sealing solutions for the world's most demanding flow applications.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center text-slate-500 hover:text-teal-400 hover:border-teal-500/30 transition-all">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-lg border border-white/8 flex items-center justify-center text-slate-500 hover:text-teal-400 hover:border-teal-500/30 transition-all">
+            <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-display font-semibold text-xs text-white mb-4 tracking-wide uppercase">Products</h5>
+        <ul class="space-y-2.5">
+          <li><a href="#products" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Cartridge Seals</a></li>
+          <li><a href="#products" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Component & Bellows</a></li>
+          <li><a href="#products" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Custom Systems</a></li>
+          <li><a href="#contact" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Seal Support Plans</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-semibold text-xs text-white mb-4 tracking-wide uppercase">Industries</h5>
+        <ul class="space-y-2.5">
+          <li><a href="#industries" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Oil & Gas</a></li>
+          <li><a href="#industries" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Chemical Processing</a></li>
+          <li><a href="#industries" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Pharmaceuticals</a></li>
+          <li><a href="#industries" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Water Treatment</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-semibold text-xs text-white mb-4 tracking-wide uppercase">Company</h5>
+        <ul class="space-y-2.5">
+          <li><a href="#quality" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Quality Standards</a></li>
+          <li><a href="#contact" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Request a Quote</a></li>
+          <li><a href="#" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Technical Resources</a></li>
+          <li><a href="#contact" class="text-slate-500 hover:text-teal-400 text-sm transition-colors" style="font-weight:300">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="rule-gradient mb-6"/>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-slate-600 text-xs">© 2025 Q Flow Systems. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition-colors">Privacy Policy</a>
+        <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition-colors">Terms of Service</a>
+        <span class="text-slate-600 text-xs">ISO 9001:2015 Certified</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════ MODAL ══ -->
+<div id="modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box bg-slate-900 border border-teal-500/25 rounded-2xl p-10 max-w-md w-full mx-4 text-center shadow-2xl" onclick="event.stopPropagation()">
+
+    <!-- Success ring animation -->
+    <div class="relative w-20 h-20 mx-auto mb-6">
+      <svg class="w-full h-full spin-slow" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="35" stroke="rgba(45,221,192,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+      </svg>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: rgba(45,221,192,0.1); border: 2px solid rgba(45,221,192,0.4)">
+          <i data-lucide="check" class="w-7 h-7 text-teal-400"></i>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="font-display text-2xl font-extrabold text-white mb-3">Quote Request Simulated<br/>Successfully</h3>
+    <p class="text-slate-400 text-sm leading-relaxed mb-8" style="font-weight:300">
+      Your request has been received. In a live environment, our engineering team would respond within <span class="text-teal-400 font-medium">1 business day</span> with a tailored technical proposal.
+    </p>
+
+    <div class="bg-slate-800/60 rounded-xl p-4 mb-8 text-left border border-white/5">
+      <p class="text-xs text-slate-500 mb-2 font-medium tracking-wide uppercase">Confirmation ID</p>
+      <p class="font-mono text-teal-400 text-sm" id="confirmationId">QFS-2025-00000</p>
+    </div>
+
+    <button onclick="closeModal()" class="btn-primary w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold font-display text-slate-950">
+      <span>Close</span>
+    </button>
+  </div>
+</div>
+
+
+<script>
+  // ─── Lucide icons init
+  lucide.createIcons();
+
+  // ─── Mobile menu toggle
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  mobileToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    mobileToggle.innerHTML = menuOpen
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      mobileToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    });
+  });
+
+  // ─── Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offset = 72;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ─── Navbar shadow on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // ─── Progress bar animation (IntersectionObserver)
+  const progressBars = document.querySelectorAll('.progress-bar');
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const targetWidth = bar.dataset.width;
+        setTimeout(() => { bar.style.width = targetWidth; }, 200);
+        progressObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+  progressBars.forEach(bar => progressObserver.observe(bar));
+
+  // ─── Subtle tilt effect on hero graphic
+  const tiltContainer = document.querySelector('.tilt-container');
+  const tiltEl = document.querySelector('.tilt-element');
+  if (tiltContainer && tiltEl) {
+    tiltContainer.addEventListener('mousemove', (e) => {
+      const rect = tiltContainer.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltEl.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+    });
+    tiltContainer.addEventListener('mouseleave', () => {
+      tiltEl.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // ─── Quote form submission via Formspree
+  const quoteForm = document.getElementById('quoteForm');
+  quoteForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<span>Processing...</span>';
+    btn.disabled = true;
+
+    const formData = new FormData(quoteForm);
+
+    try {
+      const response = await fetch('https://formspree.io/f/mvzyllzj', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        const confirmId = 'QFS-2025-' + Math.floor(10000 + Math.random() * 90000);
+        document.getElementById('confirmationId').textContent = confirmId;
+        quoteForm.reset();
+        document.getElementById('modal').classList.add('active');
+        lucide.createIcons();
+      } else {
+        const data = await response.json();
+        const msg = data?.errors?.map(err => err.message).join(', ') || 'Submission failed. Please try again.';
+        alert('Error: ' + msg);
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection and try again.');
+    } finally {
+      btn.innerHTML = '<span>Submit Quote Request</span><i data-lucide="send" class="w-4 h-4"></i>';
+      btn.disabled = false;
+      lucide.createIcons();
+    }
+  });
+
+  function closeModal(event) {
+    if (!event || event.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('active');
+    }
+  }
+
+  // Escape key closes modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ─── Fade-up on scroll for sections
+  const fadeEls = document.querySelectorAll('section');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  // Apply initial style and observe
+  fadeEls.forEach((el, i) => {
+    if (i > 0) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      fadeObserver.observe(el);
+    }
+  });
+
+  // Re-run lucide after dynamic content
+  setTimeout(() => lucide.createIcons(), 100);
+</script>
+
+</body>
+</html>
